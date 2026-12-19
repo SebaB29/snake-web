@@ -9,23 +9,30 @@
   </head>
   <body>
     <div class="stage">
-      <!-- Siluetas difuminadas temáticas de Snake -->
+      <!-- Serpientes y frutas difuminadas del fondo -->
       <div class="bg-pieces" aria-hidden="true">
-        <div class="ghost-snake" style="top:9%;left:6%;grid-template-columns:repeat(4,24px);--c:#39ff14">
+        <!-- Serpiente horizontal con cabeza -->
+        <div class="ghost-snake" style="top:8%;left:6%;grid-template-columns:repeat(4,24px);--c:#39ff14">
           <i></i><i></i><i></i><i class="head"></i>
         </div>
+        <!-- Serpiente en L/curva -->
         <div class="ghost-snake" style="top:20%;right:7%;grid-template-columns:repeat(3,24px);--c:#22c55e">
           <i style="grid-column:1"></i><i></i><i></i><i style="grid-column:3" class="head"></i>
         </div>
+        <!-- Fruta roja -->
         <div class="ghost-fruit" style="bottom:14%;left:9%;--c:#ef4444"></div>
+        <!-- Fruta dorada -->
         <div class="ghost-fruit" style="bottom:18%;right:6%;--c:#ffd700;width:28px;height:28px"></div>
-        <div class="ghost-snake" style="top:6%;left:32%;grid-template-columns:repeat(3,24px);--c:#10b981;opacity:0.14;filter:blur(9px)">
+        <!-- Serpiente corta arriba -->
+        <div class="ghost-snake" style="top:5%;left:32%;grid-template-columns:repeat(3,24px);--c:#10b981;opacity:0.14;filter:blur(9px)">
           <i></i><i></i><i style="grid-column:2" class="head"></i>
         </div>
+        <!-- Serpiente vertical a la izquierda -->
         <div class="ghost-snake" style="top:46%;left:3%;grid-template-columns:24px;--c:#4ade80;opacity:0.15;filter:blur(8px)">
           <i></i><i></i><i></i><i class="head"></i>
         </div>
-        <div class="ghost-fruit" style="bottom:6%;right:28%;--c:#fb923c;width:30px;height:30px;opacity:0.14;filter:blur(9px)"></div>
+        <!-- Fruta naranja abajo -->
+        <div class="ghost-fruit" style="bottom:5%;right:28%;--c:#fb923c;width:30px;height:30px;opacity:0.14;filter:blur(9px)"></div>
       </div>
 
       <div class="cabinet">
