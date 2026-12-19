@@ -9,20 +9,23 @@
   </head>
   <body>
     <div class="stage">
-      <!-- Siluetas difuminadas temáticas de Snake en el fondo -->
+      <!-- Siluetas difuminadas temáticas de Snake -->
       <div class="bg-pieces" aria-hidden="true">
         <div class="ghost-snake" style="top:9%;left:6%;grid-template-columns:repeat(4,24px);--c:#39ff14">
           <i></i><i></i><i></i><i class="head"></i>
         </div>
-        <div class="ghost-snake" style="top:22%;right:7%;grid-template-columns:repeat(3,24px);--c:#22c55e">
+        <div class="ghost-snake" style="top:20%;right:7%;grid-template-columns:repeat(3,24px);--c:#22c55e">
           <i style="grid-column:1"></i><i></i><i></i><i style="grid-column:3" class="head"></i>
         </div>
-        <div class="ghost-fruit" style="bottom:16%;left:11%;--c:#ef4444"></div>
-        <div class="ghost-fruit" style="top:14%;right:24%;--c:#ffd700;width:28px;height:28px"></div>
-        <div class="ghost-snake" style="bottom:12%;right:8%;grid-template-columns:repeat(4,24px);--c:#10b981;opacity:0.14;filter:blur(9px)">
-          <i></i><i></i><i style="grid-column:2"></i><i style="grid-column:1" class="head"></i>
+        <div class="ghost-fruit" style="bottom:14%;left:9%;--c:#ef4444"></div>
+        <div class="ghost-fruit" style="bottom:18%;right:6%;--c:#ffd700;width:28px;height:28px"></div>
+        <div class="ghost-snake" style="top:6%;left:32%;grid-template-columns:repeat(3,24px);--c:#10b981;opacity:0.14;filter:blur(9px)">
+          <i></i><i></i><i style="grid-column:2" class="head"></i>
         </div>
-        <div class="ghost-fruit" style="top:54%;left:4%;--c:#f97316;width:30px;height:30px;opacity:0.16"></div>
+        <div class="ghost-snake" style="top:46%;left:3%;grid-template-columns:24px;--c:#4ade80;opacity:0.15;filter:blur(8px)">
+          <i></i><i></i><i></i><i class="head"></i>
+        </div>
+        <div class="ghost-fruit" style="bottom:6%;right:28%;--c:#fb923c;width:30px;height:30px;opacity:0.14;filter:blur(9px)"></div>
       </div>
 
       <div class="cabinet">
@@ -37,7 +40,7 @@
 
             <!-- Menú de inicio -->
             <div id="menu" class="overlay" role="dialog" aria-modal="true" aria-labelledby="menu-title">
-              <h1 id="menu-title">SNAKE</h1>
+              <h2 id="menu-title">SNAKE</h2>
               <p class="muted">Mejor puntaje: <strong id="menu-best">0</strong></p>
               <button id="play" type="button">Jugar</button>
               <button id="show-scores" type="button">Puntajes</button>
@@ -73,11 +76,11 @@
 
           <aside class="ranking">
             <section class="plate">
-              <h2>Mejor puntaje</h2>
+              <h3>Mejor puntaje</h3>
               <p class="best"><span id="best-score">0</span></p>
             </section>
             <section class="plate">
-              <h2>Mis récords</h2>
+              <h3>Mis récords</h3>
               <ol id="local-list"></ol>
             </section>
           </aside>
