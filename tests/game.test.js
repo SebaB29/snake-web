@@ -107,6 +107,32 @@ test("la tecla P pausa y reanuda el juego", () => {
   assert.equal(game.paused, false);
 });
 
+test("no se puede invertir la dirección (ir hacia atrás sobre uno mismo)", () => {
+  const game = new Game(1, { obstacles: [], random: fixedRandom });
+  game.setMove("LEFT"); // la serpiente va a la derecha: girar 180° se ignora
+  assert.equal(game.lastMove, "RIGHT");
+  game.tick();
+  assert.equal(game.status, STATUS.PLAYING, "no choca consigo misma");
+});
+
+test("un giro de 180° con dos teclas en el mismo tick también se bloquea", () => {
+  const game = new Game(1, { obstacles: [], random: fixedRandom });
+  game.setMove("DOWN"); // giro de 90°: se acepta
+  game.setMove("LEFT"); // opuesto a la dirección real (RIGHT): se ignora
+  assert.equal(game.lastMove, "DOWN");
+  game.tick();
+  assert.equal(game.status, STATUS.PLAYING);
+  assert.equal(game.direction, "DOWN");
+});
+
+test("sí se permite girar 90° y seguir jugando", () => {
+  const game = new Game(1, { obstacles: [], random: fixedRandom });
+  game.setMove("DOWN");
+  assert.equal(game.lastMove, "DOWN");
+  game.tick();
+  assert.deepEqual(game.snake.head, [2, 1]);
+});
+
 test("setMove ignora teclas que no son de movimiento", () => {
   const game = new Game(1, { obstacles: [], random: fixedRandom });
   game.setMove("UP");

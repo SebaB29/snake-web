@@ -9,6 +9,13 @@ export const STATUS = {
   LOST: "lost",
 };
 
+// Dos direcciones son opuestas si sus desplazamientos se cancelan (UP/DOWN, LEFT/RIGHT).
+function isOpposite(a, b) {
+  const [ax, ay] = KEYS[a];
+  const [bx, by] = KEYS[b];
+  return ax + bx === 0 && ay + by === 0;
+}
+
 // Estado de una partida de un nivel. No sabe nada de la pantalla.
 export class Game {
   constructor(level = 1, { obstacles, random } = {}) {
@@ -16,7 +23,10 @@ export class Game {
     this.snake = new Snake();
     this.fruit = new Fruit(random);
     this.obstacles = obstacles ?? getObstaclesForLevel(level);
+    // Dirección pedida por el jugador para el próximo paso.
     this.lastMove = "RIGHT";
+    // Dirección del último paso realmente dado. Es la referencia para bloquear inversiones.
+    this.direction = "RIGHT";
     this.paused = false;
     this.status = STATUS.PLAYING;
 
@@ -24,10 +34,11 @@ export class Game {
   }
 
   // Cambia la dirección de la serpiente con una tecla (ej. "UP", "LEFT").
+  // Ignora teclas inválidas y la inversión (ir hacia atrás sobre uno mismo).
   setMove(key) {
-    if (key in KEYS) {
-      this.lastMove = key;
-    }
+    if (!(key in KEYS)) return;
+    if (isOpposite(key, this.direction)) return;
+    this.lastMove = key;
   }
 
   // Alterna la pausa con la tecla P.
@@ -48,6 +59,7 @@ export class Game {
     }
 
     this.snake.move(this.lastMove);
+    this.direction = this.lastMove;
 
     if (this.isOutOfBounds(this.snake.head) || this.snake.hasCrashed(this.obstacles)) {
       this.status = STATUS.LOST;
