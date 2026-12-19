@@ -1,4 +1,4 @@
-import { BOARD_COLUMNS, BOARD_ROWS, KEYS, PAUSE_KEY } from "./constants.js";
+import { AMOUNT_FRUITS_TO_WIN, BOARD_COLUMNS, BOARD_ROWS, KEYS, PAUSE_KEY } from "./constants.js";
 import { Snake } from "./snake.js";
 import { Fruit } from "./fruit.js";
 import { getObstaclesForLevel } from "./obstacles.js";
@@ -18,8 +18,10 @@ function isOpposite(a, b) {
 
 // Estado de una partida de un nivel. No sabe nada de la pantalla.
 export class Game {
-  constructor(level = 1, { obstacles, random } = {}) {
+  // eatenBefore: frutas comidas en niveles anteriores de la misma partida.
+  constructor(level = 1, { obstacles, random, eatenBefore = 0 } = {}) {
     this.level = level;
+    this.eatenBefore = eatenBefore;
     this.snake = new Snake();
     this.fruit = new Fruit(random);
     this.obstacles = obstacles ?? getObstaclesForLevel(level);
@@ -31,6 +33,11 @@ export class Game {
     this.status = STATUS.PLAYING;
 
     this.fruit.place(this.snake.coordinates, this.obstacles);
+  }
+
+  // Frutas comidas en toda la partida (niveles anteriores + este nivel). Es el puntaje.
+  get fruitsEaten() {
+    return this.eatenBefore + (AMOUNT_FRUITS_TO_WIN - this.fruit.quantityFruits);
   }
 
   // Cambia la dirección de la serpiente con una tecla (ej. "UP", "LEFT").

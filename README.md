@@ -8,6 +8,13 @@ Versión web del clásico juego Snake, portado desde la versión en Python (game
 - **Mecánica clásica:** la serpiente crece al comer y aparece una fruta nueva en una casilla libre.
 - **Colisiones:** paredes, obstáculos y el propio cuerpo.
 - **Pausa:** con la tecla `P`.
+- **Menú de inicio:** la partida empieza al pulsar **Jugar**.
+- **Ranking local:** los 10 mejores puntajes se guardan en el navegador (`localStorage`), con nombre (máx. 5 caracteres) y nivel alcanzado.
+- **Mejor puntaje histórico** visible en el menú y en el panel lateral.
+
+## 🏆 Puntaje
+
+El puntaje es la cantidad de frutas comidas en toda la partida, sumando los niveles completados (20 frutas por nivel). Al perder, la partida se puede guardar con un nombre en el ranking.
 
 ## 🎮 Controles
 
@@ -15,8 +22,11 @@ Versión web del clásico juego Snake, portado desde la versión en Python (game
 |-------------|----------------|
 | ↑ / ↓ / ← / → | Mover          |
 | P           | Pausa / Reanudar |
+| Esc         | Salir al menú (sin guardar) |
 
-Al perder aparece la pantalla de **GAME OVER** con el botón **RESTART**, que vuelve al nivel 1.
+No se puede girar 180° sobre el propio cuerpo: la serpiente ignora esa tecla.
+
+Al perder aparece **GAME OVER**, donde se guarda la partida en el ranking y se puede volver a empezar o ir al menú.
 
 ## 📁 Estructura
 
@@ -31,9 +41,10 @@ snake-web/
 │   ├── snake.js        # Serpiente
 │   ├── fruit.js        # Fruta
 │   ├── obstacles.js    # Obstáculos por nivel
-│   ├── renderer.js     # Dibujo en canvas
+│   ├── renderer.js     # Dibujo del tablero en canvas
+│   ├── scores.js       # Ranking local (localStorage)
 │   └── constants.js    # Constantes (tamaños, colores, teclas)
-├── tests/game.test.js  # Pruebas de la lógica
+├── tests/              # Pruebas de la lógica y del ranking
 ```
 
 ## 🚀 Puesta en marcha

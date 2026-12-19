@@ -1,6 +1,5 @@
 import {
   BOARD_SIDES,
-  BUTTON_SIDES,
   CELL_HEIGHT,
   CELL_WIDTH,
   COLOURS,
@@ -10,7 +9,8 @@ import {
   WINDOW_WIDTH,
 } from "./constants.js";
 
-// Dibuja el juego en un <canvas>. Replica el aspecto de graphics/game_render.py.
+// Dibuja el tablero en un <canvas>. Replica el aspecto de graphics/game_render.py.
+// Los menús y la pantalla de fin de partida son HTML (ver index.html), no se dibujan aquí.
 export class Renderer {
   constructor(canvas) {
     this.canvas = canvas;
@@ -19,13 +19,8 @@ export class Renderer {
     canvas.height = WINDOW_HEIGHT;
   }
 
-  clear() {
-    this.ctx.fillStyle = "#000";
-    this.ctx.fillRect(0, 0, WINDOW_WIDTH, WINDOW_HEIGHT);
-  }
-
   drawGame(game) {
-    this.clear();
+    this._clear();
     this._drawLevel(game.level);
     this._drawFruitCounter(game.fruit);
     this._drawKeys();
@@ -36,27 +31,9 @@ export class Renderer {
     if (game.paused) this._drawPaused();
   }
 
-  drawGameOver() {
-    this.clear();
-    this._drawText("GAME", WINDOW_WIDTH / 2 - 5, WINDOW_HEIGHT / 2 - 80, {
-      size: 70,
-      colour: COLOURS.gameOverText,
-    });
-    this._drawText("OVER", WINDOW_WIDTH / 2, WINDOW_HEIGHT / 2, {
-      size: 70,
-      colour: COLOURS.gameOverText,
-    });
-    this._drawRestartButton();
-  }
-
-  // Indica si un punto (en píxeles de la canvas) cae dentro del botón RESTART.
-  isRestartButtonAt(px, py) {
-    return (
-      px >= BUTTON_SIDES.left &&
-      px <= BUTTON_SIDES.right &&
-      py >= BUTTON_SIDES.up &&
-      py <= BUTTON_SIDES.down
-    );
+  _clear() {
+    this.ctx.fillStyle = "#000";
+    this.ctx.fillRect(0, 0, WINDOW_WIDTH, WINDOW_HEIGHT);
   }
 
   _drawLevel(level) {
@@ -118,20 +95,6 @@ export class Renderer {
       ctx.strokeStyle = COLOURS.cellBorder;
       ctx.stroke();
     }
-  }
-
-  _drawRestartButton() {
-    const ctx = this.ctx;
-    const x = BUTTON_SIDES.left;
-    const y = BUTTON_SIDES.up;
-    const w = BUTTON_SIDES.right - BUTTON_SIDES.left;
-    const h = BUTTON_SIDES.down - BUTTON_SIDES.up;
-    ctx.fillStyle = COLOURS.buttonFill;
-    ctx.fillRect(x, y, w, h);
-    ctx.lineWidth = 1;
-    ctx.strokeStyle = COLOURS.buttonOutline;
-    ctx.strokeRect(x, y, w, h);
-    this._drawText("RESTART", x + w / 2, y + h / 2, { size: 15 });
   }
 
   _drawPaused() {

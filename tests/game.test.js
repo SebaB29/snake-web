@@ -160,3 +160,11 @@ test("la partida necesita AMOUNT_FRUITS_TO_WIN frutas para ganar", () => {
   const game = new Game(1, { obstacles: [], random: fixedRandom });
   assert.equal(game.fruit.quantityFruits, AMOUNT_FRUITS_TO_WIN);
 });
+
+test("fruitsEaten cuenta las frutas de la partida, incluidos los niveles anteriores", () => {
+  const game = new Game(2, { obstacles: [], random: fixedRandom, eatenBefore: 20 });
+  assert.equal(game.fruitsEaten, 20);
+  game.fruit.coordinates = [[3, 0]];
+  game.tick();
+  assert.equal(game.fruitsEaten, 21);
+});
