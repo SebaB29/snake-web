@@ -1,0 +1,12 @@
+{
+  "name": "snake-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Snake, el clásico juego de arcade, en el navegador.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/game.test.js",
+    "start": "python3 -m http.server 8000"
+  },
+  "license": "MIT"
+}

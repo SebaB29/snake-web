@@ -1,0 +1,74 @@
+import { BOARD_COLUMNS, BOARD_ROWS, KEYS, PAUSE_KEY } from "./constants.js";
+import { Snake } from "./snake.js";
+import { Fruit } from "./fruit.js";
+import { getObstaclesForLevel } from "./obstacles.js";
+
+export const STATUS = {
+  PLAYING: "playing",
+  WON: "won",
+  LOST: "lost",
+};
+
+// Estado de una partida de un nivel. No sabe nada de la pantalla.
+export class Game {
+  constructor(level = 1, { obstacles, random } = {}) {
+    this.level = level;
+    this.snake = new Snake();
+    this.fruit = new Fruit(random);
+    this.obstacles = obstacles ?? getObstaclesForLevel(level);
+    this.lastMove = "RIGHT";
+    this.paused = false;
+    this.status = STATUS.PLAYING;
+
+    this.fruit.place(this.snake.coordinates, this.obstacles);
+  }
+
+  // Cambia la dirección de la serpiente con una tecla (ej. "UP", "LEFT").
+  setMove(key) {
+    if (key in KEYS) {
+      this.lastMove = key;
+    }
+  }
+
+  // Alterna la pausa con la tecla P.
+  handleKey(key) {
+    if (key === PAUSE_KEY && this.status === STATUS.PLAYING) {
+      this.paused = !this.paused;
+    }
+  }
+
+  isOutOfBounds([x, y]) {
+    return x < 0 || x >= BOARD_COLUMNS || y < 0 || y >= BOARD_ROWS;
+  }
+
+  // Avanza un paso del juego. Devuelve el estado resultante.
+  tick() {
+    if (this.status !== STATUS.PLAYING || this.paused) {
+      return this.status;
+    }
+
+    this.snake.move(this.lastMove);
+
+    if (this.isOutOfBounds(this.snake.head) || this.snake.hasCrashed(this.obstacles)) {
+      this.status = STATUS.LOST;
+      return this.status;
+    }
+
+    if (this._headOnFruit()) {
+      this.snake.eatFruit();
+      this.fruit.decrement();
+      if (this.fruit.quantityFruits === 0) {
+        this.status = STATUS.WON;
+        return this.status;
+      }
+      this.fruit.place(this.snake.coordinates, this.obstacles);
+    }
+
+    return this.status;
+  }
+
+  _headOnFruit() {
+    const [hx, hy] = this.snake.head;
+    return this.fruit.coordinates.some(([x, y]) => x === hx && y === hy);
+  }
+}
