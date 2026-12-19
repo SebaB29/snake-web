@@ -1,6 +1,6 @@
 # 🤝 Contribuir a Snake Web
 
-¡Gracias por sumarte! Este proyecto se mantiene simple, estático y fácil de probar[cite: 1].
+¡Gracias por sumarte! Este proyecto se mantiene simple, estático y fácil de probar.
 
 ## 🛠️ Entorno local
 
@@ -9,17 +9,17 @@
    git clone https://github.com/SebaB29/snake-web.git
    cd snake-web
    ```
-2. Probá el juego con `npm start` y verificá los tests antes de enviar cambios[cite: 1]:
+2. Probá el juego con `npm start` y verificá los tests antes de enviar cambios:
    ```bash
    npm test
    ```
 
 ## 🌿 Ramas, commits y arquitectura
 
-- **Rama base:** trabajá sobre ramas creadas desde `main` (por ejemplo `feat/hud-animado` o `fix/colision-borde`) y abrí un Pull Request hacia `main`[cite: 1].
+- **Rama base:** trabajá sobre ramas creadas desde `main` (por ejemplo `feat/hud-animado` o `fix/colision-borde`) y abrí un Pull Request hacia `main`.
 - **Commits:** usá mensajes breves y descriptivos en español (por ejemplo `feat: agrega pulso a la fruta`, `fix: corrige bloqueo de giro 180°`, `docs: actualiza README`).
-- **Separación de capas:** mantené las reglas del juego en `js/` sin acoplarlas al DOM; los cambios visuales deben respetar los `id` y contratos que espera `js/main.js`[cite: 1].
-- **Sin dependencias innecesarias:** conservá el enfoque de módulos ES nativos sin *bundlers*[cite: 1].
+- **Separación de capas:** mantené las reglas del juego en `js/` sin acoplarlas al DOM; los cambios visuales deben respetar los `id` y contratos que espera `js/main.js`.
+- **Sin dependencias innecesarias:** conservá el enfoque de módulos ES nativos sin *bundlers*.
 
 ## 🐛 Reportar bugs o proponer ideas
 
@@ -28,5 +28,5 @@
 
 ## 📬 Enviar un Pull Request
 
-1. Asegurate de que `npm test` pase sin errores[cite: 1].
+1. Asegurate de que `npm test` pase sin errores.
 2. Completá la plantilla de PR (`PULL_REQUEST_TEMPLATE.md`) con el alcance y las verificaciones realizadas.
