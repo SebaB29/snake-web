@@ -34,7 +34,6 @@ snake-web/
 │   ├── renderer.js     # Dibujo en canvas
 │   └── constants.js    # Constantes (tamaños, colores, teclas)
 ├── tests/game.test.js  # Pruebas de la lógica
-└── .github/workflows/pages.yml  # Tests + despliegue a GitHub Pages
 ```
 
 ## 🚀 Puesta en marcha
@@ -51,14 +50,19 @@ npm test
 
 ## 🌐 Despliegue en GitHub Pages
 
-1. En el repositorio, ir a **Settings → Pages** y elegir **Source: GitHub Actions**.
-2. Hacer push a `main`. El workflow `pages.yml` ejecuta las pruebas y publica el sitio.
+El sitio se publica directamente desde la rama `main`, sin GitHub Actions:
+
+1. En el repositorio, ir a **Settings → Pages**.
+2. En **Build and deployment → Source**, elegir **Deploy from a branch**.
+3. Elegir la rama **main** y la carpeta **/ (root)**, y guardar.
+
+Cada push a `main` actualiza el sitio.
 
 ## 🛠️ Tecnologías
 
 - HTML5 Canvas y JavaScript con módulos ES (sin frameworks)
 - `node:test` para las pruebas unitarias
-- GitHub Actions para CI y despliegue
+- GitHub Pages para el despliegue desde la rama `main`
 
 ## 📄 Licencia
 
