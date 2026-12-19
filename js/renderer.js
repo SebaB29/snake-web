@@ -103,7 +103,7 @@ export class Renderer {
 
   _drawText(text, x, y, { size = 12, colour = COLOURS.text } = {}) {
     const ctx = this.ctx;
-    ctx.font = `${size}px sans-serif`;
+    ctx.font = `bold ${size}px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`;
     ctx.fillStyle = colour;
     ctx.textBaseline = "middle";
     ctx.textAlign = "center";
