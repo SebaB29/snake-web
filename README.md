@@ -59,16 +59,6 @@ npm start            # http://localhost:8000
 npm test
 ```
 
-## 🌐 Despliegue en GitHub Pages
-
-El sitio se publica directamente desde la rama `main`, sin GitHub Actions:
-
-1. En el repositorio, ir a **Settings → Pages**.
-2. En **Build and deployment → Source**, elegir **Deploy from a branch**.
-3. Elegir la rama **main** y la carpeta **/ (root)**, y guardar.
-
-Cada push a `main` actualiza el sitio.
-
 ## 🛠️ Tecnologías
 
 - HTML5 Canvas y JavaScript con módulos ES (sin frameworks)
